@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>শুভ নববর্ষ ২০২৬!প্রনতি চাকমা (খুকি)</title>
+    <style>
+        /* পুরো বডির স্টাইল */
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* ব্যাকগ্রাউন্ড হার্ট */
+        .bg-hearts { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; overflow: hidden; pointer-events: none; }
+        
+        /* হার্টের রং আরও গাঢ় করা হয়েছে */
+        .bg-hearts span { 
+            position: absolute; 
+            display: block; 
+            color: #ff1493; /* একদম গাঢ় গোলাপি রং */
+            bottom: -100px; 
+            animation: animate 10s linear infinite; 
+            user-select: none;
+            opacity: 0.8; /* সচ্ছতা কমানো হয়েছে যাতে গাঢ় দেখায় */
+        }
+
+        @keyframes animate { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; } 
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; } 
+        }
+
+        /* মেইন কার্ড */
+        .container {
+            width: 90%; max-width: 650px; background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px); border-radius: 30px; border: 2px solid #ff69b4;
+            padding: 40px; text-align: center; color: #d81b60; position: relative; z-index: 2;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+            animation: slideUp 1.2s ease-out;
+        }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-size: 2.5rem; margin: 0; color: #ff1493; text-transform: uppercase; }
+        h2 { font-size: 2rem; margin: 0; color: #ff1192; }
+        .year { font-size: 6rem; font-weight: 900; color: #ff69b4; display: block; text-shadow: 4px 4px 0px #f8bbd0; animation: pulse 1.5s infinite; }
+        
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        .message { background: rgba(255, 255, 255, 0.4); padding: 20px; border-radius: 15px; margin: 25px 0; border: 1px dashed #ff69b4; font-style: italic; }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .photo-box {
+            position: relative; overflow: hidden; border-radius: 20px;
+            border: 4px solid #fff; transition: 0.4s; cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .photo-box img { width: 100%; height: auto; object-fit: cover; transition: 0.5s; display: block; }
+
+        .photo-overlay {
+            position: absolute; bottom: 0; width: 100%;
+            background: rgba(255, 20, 147, 0.85); color: white;
+            padding: 10px 0; font-size: 0.9rem;
+            transform: translateY(100%); transition: 0.4s ease;
+        }
+
+        .photo-box:hover .photo-overlay, 
+        .photo-box.active .photo-overlay { transform: translateY(0); }
+        
+        .photo-box:hover img, 
+        .photo-box.active img { transform: scale(1.1); }
+        
+        .photo-box:hover, 
+        .photo-box.active { border-color: #ff1493; transform: translateY(-5px); }
+
+        .heart-icon { color: #ff1493; animation: beat .4s infinite alternate; display: inline-block; }
+        @keyframes beat { to { transform: scale(1.4); } }
+        footer { margin-top: 30px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div class="container">
+        <h1>Happy New Year</h1>
+        <h2>(kuki)</h2>
+        <span class="year">2026</span>
+        
+        <div class="message">
+            <p>প্রিয় বন্ধু, <br>
+            পুরানো বছরের সব দুঃখ ভুলে নতুন বছরে সাজিয়ে নাও তোমার জীবন। আমাদের এই সুন্দর স্মৃতিগুলো যেন চিরকাল অমলিন থাকে। <span class="heart-icon">❤</span></p>
+        </div>
+
+        <p style="font-size: 0.9rem; color: #ff1493;">(ছবির উপর ক্লিক করো)</p>
+
+        <div class="photo-gallery">
+            <div class="photo-box" onclick="makeActive(this)">
+                <img src="pic1.jpg" alt="স্মৃতি 1">
+                <div class="photo-overlay">সেরা সময়</div>
+            </div>
+            <div class="photo-box" onclick="makeActive(this)">
+                <img src="pic0.jpg" alt="স্মৃতি 2">
+                <div class="photo-overlay">সময় কাটানোর সেরা মুহূর্ত🥰</div>
+            </div>
+            <div class="photo-box" onclick="makeActive(this)">
+                <img src="pic2.jpg" alt="স্মৃতি 3">
+                <div class="photo-overlay">প্রিয় স্মৃতি</div>
+            </div>
+            <div class="photo-box" onclick="makeActive(this)">
+                <img src="pic3.jpg" alt="স্মৃতি 4">
+                <div class="photo-overlay">চিরদিনের বন্ধু</div>
+            </div>
+            <div class="photo-box" onclick="makeActive(this)">
+                <img src="pic4.jpg" alt="স্মৃতি 5">
+                <div class="photo-overlay">গত বছরের ঠিক আজকের দিনের স্মৃতি 🥰</div>
+            </div>
+            <div class="photo-box" onclick="makeActive(this)">
+                <img src="pic5.jpg" alt="স্মৃতি 6">
+                <div class="photo-overlay">ঘুরে বেড়ানো🥰</div>
+            </div>
+        </div>
+
+        <footer>
+            সবসময় সাথে থেকো... <br>
+            <span style="color: #ff1493;">— তোমার বন্ধু</span>
+        </footer>
+    </div>
+
+    <script>
+        // ব্যাকগ্রাউন্ডের হার্ট তৈরির স্ক্রিপ্ট
+        const container = document.getElementById('bg-hearts');
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('span');
+            heart.innerText = '❤'; 
+            
+            let size = Math.random() * 20 + 10 + 'px';
+            heart.style.fontSize = size;
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 5 + 5 + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(heart);
+        }
+
+        // ক্লিক করলে লেখা দেখানোর ফাংশন
+        function makeActive(el) {
+            document.querySelectorAll('.photo-box').forEach(box => {
+                box.classList.remove('active');
+            });
+            el.classList.add('active');
+        }
+    </script>
+</body>
+</html>
